@@ -19,7 +19,7 @@ static const char *TAG = "ESP_OUT";
 typedef struct
 {
     uint8_t servo_angle; // 0 to 180 degrees
-    uint8_t esc_speed; // 0 to 100 percent
+    uint8_t esc_speed; // 0 to 100 peNrcent
     uint8_t command; // Will add functionality later (probably for)
 } data_packet;
 
@@ -187,6 +187,7 @@ void update_data(void *pvParameters)
             new_send_data_buffer = data_buffer;
 
             // Ensure no data write/reads are being performed
+            // Might need to make it safer if the mutex blocks forever
             xSemaphoreTake(PWM_data_mutex_handle, portMAX_DELAY);
             // Update PWM angles
             new_PWM = new_PWM_buffer;
